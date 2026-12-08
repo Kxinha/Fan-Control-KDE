@@ -19,13 +19,13 @@ One line, on Fedora, openSUSE, Debian, Ubuntu, Arch and their derivatives -
 Kubuntu, KDE neon, Nobara, Manjaro, EndeavourOS and CachyOS included:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/gabrielmf1998/Fan-Control-KDE/main/install-online.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Kxinha/Fan-Control-KDE/main/install-online.sh | sh
 ```
 
 or from the mirror:
 
 ```sh
-curl -fsSL https://gitlab.com/gabriel17166/fan-control-kde/-/raw/main/install-online.sh | sh
+curl -fsSL https://gitlab.com/kxinha/fan-control-kde/-/raw/main/install-online.sh | sh
 ```
 
 It works out which package your distribution wants, takes it from the latest
@@ -58,7 +58,7 @@ because every fan control on Linux needs root.
 <summary>Or from a clone</summary>
 
 ```sh
-git clone https://github.com/gabrielmf1998/Fan-Control-KDE
+git clone https://github.com/Kxinha/Fan-Control-KDE
 cd fan-control-kde
 ./install.sh
 ```
@@ -447,4 +447,4 @@ make packages       # dist/: .rpm, .deb (+ PySide6 .deb), .pkg.tar.zst, .AppImag
 
 MIT. Not affiliated with AMD, NVIDIA, Intel or KDE.
 
-Mirrored at [gitlab.com/gabriel17166/fan-control-kde](https://gitlab.com/gabriel17166/fan-control-kde).
+Mirrored at [gitlab.com/kxinha/fan-control-kde](https://gitlab.com/kxinha/fan-control-kde).

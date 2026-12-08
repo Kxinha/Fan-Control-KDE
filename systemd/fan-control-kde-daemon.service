@@ -1,6 +1,6 @@
 [Unit]
 Description=Fan Control KDE: keeps the fan speeds you set, and runs fan curves
-Documentation=https://github.com/gabrielmf1998/Fan-Control-KDE
+Documentation=https://github.com/Kxinha/Fan-Control-KDE
 # The Super I/O and GPU drivers usually load before this, but not always; the
 # daemon keeps looking for any fan it has orders for and has not found yet.
 After=systemd-modules-load.service
