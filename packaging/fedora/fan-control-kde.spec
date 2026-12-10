@@ -1,7 +1,7 @@
 %global bin fan-control
 
 Name:           fan-control-kde
-Version:        2.4.0
+Version:        2.4.1
 Release:        1%{?dist}
 Summary:        Tray applet for fan speed, fan curves and temperatures
 
@@ -130,6 +130,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %dir %{_sysconfdir}/fan-control-kde
 
 %changelog
+* Thu Dec 10 2026 Gabriel Marques Ferrarezi <110578985+gabrielmf1998@users.noreply.github.com> - 2.4.1-1
+- Check for updates in the menu opens the install button, and the bubble shown
+  at start can be clicked, instead of only saying where to look
+
 * Wed Sep 23 2026 Gabriel Marques Ferrarezi <110578985+gabrielmf1998@users.noreply.github.com> - 2.4.0-1
 - Speeds and curves survive a reboot, and stay put in between. One service now
   keeps every speed where it was set, looks at it every two seconds and puts it

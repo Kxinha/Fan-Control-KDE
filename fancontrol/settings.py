@@ -456,7 +456,7 @@ class SettingsDialog(QDialog):
         tabs.addTab(self._build_fans(), "Fans")
         tabs.addTab(self._build_curves(), "Curves")
         tabs.addTab(self._build_behaviour(), "Behaviour")
-        tabs.addTab(self._build_updates(), "Updates")
+        self.updates_tab = tabs.addTab(self._build_updates(), "Updates")
 
         self.status = QLabel("")
         self.status.setWordWrap(True)
@@ -1511,6 +1511,13 @@ class SettingsDialog(QDialog):
         elif self.updates.available:
             self.install_button.setEnabled(False)
             self.install_button.setText("No package for this distribution")
+
+    def show_update(self) -> None:
+        """Go to the Updates tab with what the last check found."""
+        release = self.updates.release
+        if release and self.updates.available and not self.download_bar.isVisible():
+            self._on_update_check(True, f"{release.tag} is available.")
+        self.tabs.setCurrentIndex(self.updates_tab)
 
     def _open_release(self) -> None:
         if self.updates.release:

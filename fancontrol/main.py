@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         tray.wait_for_tray()
 
     if cfg.get("check_updates_on_start", False):
-        QTimer.singleShot(6000, tray.check_updates)
+        QTimer.singleShot(6000, lambda: tray.check_updates(False))
 
     signal.signal(signal.SIGINT, lambda *_: app.quit())
     wake = QTimer()

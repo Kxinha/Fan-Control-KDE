@@ -151,6 +151,7 @@ class FanIcon(QObject):
         self.tray.setIcon(icons.app_icon())
         self.tray.setToolTip(APP_NAME)
         self.tray.activated.connect(self._activated)
+        self.tray.messageClicked.connect(manager.notice_clicked)
 
         self.menu = QMenu()
         self.menu.aboutToShow.connect(self.rebuild_menu)
@@ -466,7 +467,7 @@ class FanIcon(QObject):
         menu.addSeparator()
         check = QAction("Check for updates", menu)
         check.setEnabled(not manager.updates.busy)
-        check.triggered.connect(manager.check_updates)
+        check.triggered.connect(lambda: manager.check_updates())
         menu.addAction(check)
         self._disabled(menu, f"{APP_NAME} KDE {__version__}")
 
@@ -523,6 +524,8 @@ class FanTray(QObject):
         self.dialog: settings_ui.SettingsDialog | None = None
 
         self.icons: list[FanIcon] = []
+        self._update_asked = False      # the check running now came from the menu
+        self._update_notice = False     # the last bubble was about an update
         self._last_state = ""
         self._last_spinning: dict[str, bool] = {}
         self._last_curve: dict[str, int] = {}
@@ -703,6 +706,7 @@ class FanTray(QObject):
                kind=QSystemTrayIcon.Information, ms: int = 5000) -> None:
         if not self.cfg.get("notifications_enabled", True) or not self.icons:
             return
+        self._update_notice = self._update_notice and "Click here" in message
         self.icons[0].tray.showMessage(title, message, kind, ms)
 
     # ------------------------------------------------------------- actions
@@ -843,19 +847,35 @@ class FanTray(QObject):
         self.monitor.poll()
 
     # ------------------------------------------------------------- updates
-    def check_updates(self) -> None:
+    def check_updates(self, asked: bool = True) -> None:
+        """`asked` is False for the check made when the tray starts."""
+        self._update_asked = asked
         if self.updates.check(self.cfg.get("update_channel", "both")):
-            self.notify(APP_NAME, "Looking for a newer release…", ms=2500)
+            if asked:
+                self.notify(APP_NAME, "Looking for a newer release…", ms=2500)
+
+    def open_update(self) -> None:
+        """Settings on the Updates tab, with the install button ready."""
+        self._update_notice = False
+        self.open_settings()
+        self.dialog.show_update()
+
+    def notice_clicked(self) -> None:
+        if self._update_notice and self.updates.available:
+            self.open_update()
 
     def _on_update_check(self, ok: bool, message: str) -> None:
+        asked, self._update_asked = self._update_asked, False
         if not ok:
             self.notify(APP_NAME, message, QSystemTrayIcon.Warning)
             return
         if self.updates.available:
-            self.notify(APP_NAME,
-                        f"{message}\nOpen Settings → Updates to install it, or "
-                        f"run:\n{updates.INSTALL_COMMAND}",
-                        QSystemTrayIcon.Information, 9000)
+            if asked:
+                self.open_update()
+            else:
+                self._update_notice = True
+                self.notify(APP_NAME, f"{message}\nClick here to install it.",
+                            QSystemTrayIcon.Information, 9000)
         else:
             self.notify(APP_NAME, message)
 

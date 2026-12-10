@@ -38,10 +38,10 @@ on it, and Debian 12 - it brings its own, as a second package.
 
 | Distribution | File |
 | --- | --- |
-| Fedora, RHEL, Nobara, openSUSE | `fan-control-kde-2.4.0-1.fc*.noarch.rpm` |
-| Debian, Ubuntu, Kubuntu, KDE neon, Mint | `fan-control-kde_2.4.0-1_all.deb` |
+| Fedora, RHEL, Nobara, openSUSE | `fan-control-kde-2.4.1-1.fc*.noarch.rpm` |
+| Debian, Ubuntu, Kubuntu, KDE neon, Mint | `fan-control-kde_2.4.1-1_all.deb` |
 | ...plus, where there is no PySide6 (Ubuntu 24.04 and its family, Debian 12) | `fan-control-kde-pyside6_6.10.3-1_amd64.deb` |
-| Arch, Manjaro, EndeavourOS, CachyOS | `fan-control-kde-2.4.0-1-any.pkg.tar.zst` |
+| Arch, Manjaro, EndeavourOS, CachyOS | `fan-control-kde-2.4.1-1-any.pkg.tar.zst` |
 | Anything else | `Fan-Control-KDE-x86_64.AppImage` |
 
 Install the two `.deb` files together: `sudo apt install ./fan-control-kde_*.deb`.
